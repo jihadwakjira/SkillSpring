@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillSpring - Learning</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2 class="logo">SkillSpring</h2>
+        <a href="index.html">Back to Home</a>
+    </header>
+
+    <main class="learning-layout">
+
+        <aside class="lesson-sidebar">
+            <h2 id="courseName">HTML & CSS</h2>
+
+            <p>Course Lessons</p>
+
+            <button class="lesson-btn" data-lesson="0">
+                Lesson 1: Introduction
+            </button>
+
+            <button class="lesson-btn" data-lesson="1">
+                Lesson 2: HTML Structure
+            </button>
+
+            <button class="lesson-btn" data-lesson="2">
+                Lesson 3: CSS Basics
+            </button>
+
+            <button class="lesson-btn" data-lesson="3">
+                Lesson 4: Practice
+            </button>
+        </aside>
+
+        <section class="lesson-content">
+
+            <h1 id="lessonTitle">Introduction</h1>
+
+            <div id="lessonText">
+                Welcome to your first lesson!
+            </div>
+
+            <button id="completeLesson">
+                Mark as Completed
+            </button>
+
+            <p id="progressText">Progress: 0%</p>
+            
+<a href="quiz.html">
+    <button type="button">Take Quiz</button>
+</a>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="lesson.js"></script>
+
+</body>
+</html>

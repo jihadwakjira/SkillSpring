@@ -1,0 +1,437 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172554;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+}
+
+.logo {
+    color: #2563eb;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172554;
+    margin: 0 12px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #dbeafe;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.courses {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.course-container {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.course-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    flex: 1;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.course-card p {
+    margin: 15px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #172554;
+    color: white;
+}
+
+/* Responsive navigation and layout */
+
+html {
+    scroll-behavior: smooth;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+/* Better hero section */
+
+.hero {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    max-width: 750px;
+}
+
+/* Course cards */
+
+.course-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #00000018;
+}
+
+.course-card button:hover {
+    background: #1d4ed8;
+}
+
+/* Mobile phone design */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .course-container {
+        flex-direction: column;
+    }
+
+    .course-card {
+        width: 100%;
+    }
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin: 20px 0;
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.close-btn {
+    display: block;
+    margin-left: auto;
+    background: #dc2626;
+}
+
+/* Learning page */
+
+.learning-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 80vh;
+    gap: 30px;
+    padding: 35px;
+}
+
+.lesson-sidebar {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.lesson-sidebar h2 {
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+.lesson-sidebar p {
+    margin-bottom: 15px;
+}
+
+.lesson-btn {
+    width: 100%;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.lesson-content {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.lesson-content h1 {
+    margin-bottom: 25px;
+}
+
+#lessonText {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: #16a34a;
+    transition: width 0.3s;
+}
+
+@media (max-width: 768px) {
+    .learning-layout {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .lesson-content {
+        padding: 25px;
+    }
+}
+/* SkillSpring Quiz */
+
+.quiz-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+.quiz-container h1 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.quiz-container > p {
+    margin-bottom: 30px;
+}
+
+.question-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.question-card h3 {
+    margin-bottom: 18px;
+}
+
+.answer-option {
+    display: block;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.answer-option:hover {
+    background: #eff6ff;
+}
+
+.answer-option input {
+    margin-right: 10px;
+}
+
+#quizResult {
+    margin-top: 25px;
+    padding: 20px;
+    background: #dbeafe;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+#retryQuiz {
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .quiz-container {
+        padding: 18px;
+        margin: 15px auto;
+    }
+
+    .question-card {
+        padding: 18px;
+    }
+}
+
+/* Authentication pages */
+
+.auth-container {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+.auth-card h1 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.auth-card > p {
+    margin-bottom: 22px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-card label {
+    font-weight: bold;
+}
+
+.auth-card input {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.auth-card input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.auth-card form button {
+    margin-top: 12px;
+}
+
+.auth-link {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.auth-link a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+#registerMessage,
+#loginMessage {
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* Student dashboard */
+
+.dashboard {
+    padding: 50px 8%;
+}
+
+.dashboard h1 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.dashboard-cards a {
+    color: #2563eb;
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
