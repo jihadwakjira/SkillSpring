@@ -1,7 +1,6 @@
 
 const API_URL = "https://skillspring-api-2026.onrender.com/api/students";
 
-// Register a new student
 async function registerStudent(event) {
     event.preventDefault();
 
@@ -20,25 +19,21 @@ async function registerStudent(event) {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                password: password
-            })
+            body: JSON.stringify({ name, email, password })
         });
 
-        const result = await response.json();
+        const result = await response.text();
 
         if (!response.ok) {
-            alert(result.message || "Registration failed.");
+            alert(result || "Registration failed.");
             return;
         }
 
-        alert("Registration successful!");
+        alert(result || "Registration successful!");
         window.location.href = "login.html";
 
     } catch (error) {
         console.error("Registration error:", error);
-        alert("Cannot connect to the server. Please try again.");
+        alert("Cannot connect to the server. Check the browser console.");
     }
 }
