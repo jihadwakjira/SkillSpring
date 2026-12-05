@@ -1,5 +1,5 @@
 
-const API_URL = "https://YOUR-RENDER-BACKEND-URL.onrender.com/api/students";
+const API_URL = "https://skillspring-api-2026.onrender.com/api/students";
 
 // Register a new student
 async function registerStudent(event) {
