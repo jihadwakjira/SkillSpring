@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173b72"><title>SkillSpring - Owner Dashboard</title>
+    <link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-page="admin-dashboard">
+<header><h2 class="logo">SkillSpring Owner</h2><nav><a href="index.html">Website</a><a href="courses.html">Student Courses</a><button id="logoutBtn" type="button">Logout</button></nav></header>
+<main class="management-page">
+    <section class="page-heading"><p class="eyebrow">OWNER CONTROL CENTER</p><h1>Manage your learning platform</h1><p>Create courses, upload learning materials and manage student registrations.</p></section>
+    <section class="management-grid">
+        <div class="panel">
+            <h2 id="courseFormTitle">Add a course</h2>
+            <form id="courseForm">
+                <input type="hidden" id="courseId">
+                <label for="courseTitle">Course title</label><input id="courseTitle" maxlength="160" required placeholder="e.g. Java Programming">
+                <label for="courseCategory">Category</label><input id="courseCategory" maxlength="80" placeholder="e.g. Programming">
+                <label for="courseDescription">Description</label><textarea id="courseDescription" rows="5" maxlength="5000" required placeholder="What will students learn?"></textarea>
+                <label class="check-line"><input type="checkbox" id="coursePublished"> Publish this course for students</label>
+                <div class="button-row"><button type="submit">Save course</button><button type="button" class="secondary-btn" id="resetCourseBtn">Clear</button></div>
+            </form>
+            <p id="courseMessage" class="status-message" role="status"></p>
+        </div>
+        <div class="panel">
+            <h2>Upload course material</h2><p class="muted">First select a course from the list. Then upload PDF, Word, PowerPoint, image, text or video files (maximum 25 MB each).</p>
+            <form id="uploadForm"><label for="uploadCourseId">Course</label><select id="uploadCourseId" required><option value="">Choose a course</option></select>
+                <label for="materialFile">Learning file</label><input type="file" id="materialFile" required accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,image/*,video/*">
+                <button type="submit">Upload material</button>
+            </form><p id="uploadMessage" class="status-message" role="status"></p>
+            <p class="small-note">File storage requires a Supabase Storage bucket named <code>skillspring-materials</code> and private backend environment variables.</p>
+        </div>
+    </section>
+    <section class="panel table-panel"><div class="section-title-row"><div><h2>Courses</h2><p class="muted">Edit, publish or remove your courses.</p></div><button id="refreshCoursesBtn" class="secondary-btn" type="button">Refresh</button></div><div id="courseList" class="admin-course-list">Loading courses...</div></section>
+    <section class="panel table-panel"><div class="section-title-row"><div><h2>Registered students</h2><p class="muted">Only the owner can access this information.</p></div><div class="button-row"><button id="downloadCsvBtn" type="button">Download CSV</button><button id="downloadPdfBtn" class="secondary-btn" type="button">Print / Save PDF</button></div></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th></tr></thead><tbody id="studentRows"><tr><td colspan="3">Loading students...</td></tr></tbody></table></div><p id="studentMessage" class="status-message" role="status"></p></section>
+</main>
+<script src="auth.js"></script><script src="admin.js"></script>
+    <script src="pwa-register.js"></script>
+</body></html>
