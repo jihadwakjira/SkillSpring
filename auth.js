@@ -1,4 +1,3 @@
-
 async function registerStudent(event) {
     event.preventDefault();
 
@@ -13,13 +12,14 @@ async function registerStudent(event) {
     }
 
     try {
-        const response = await fetch(`${API_BASE}/students/register`, {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify({ name, email, password })
-});
+            const response = await fetch(`${API_BASE}/students/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name, email, password })
+        });
+
         const data = await response.json();
 
         message.textContent = data.message ||
