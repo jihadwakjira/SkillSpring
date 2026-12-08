@@ -12,7 +12,11 @@ async function registerStudent(event) {
     }
 
     try {
+<<<<<<< HEAD
         const response = await fetch(`${API_BASE}/students/register`, {
+=======
+        const response =fetch(`${API_BASE}/students/register`, {
+>>>>>>> f567986 (Fix registration endpoint)
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
