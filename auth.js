@@ -1,3 +1,4 @@
+
 async function registerStudent(event) {
     event.preventDefault();
 
@@ -11,8 +12,10 @@ async function registerStudent(event) {
         return;
     }
 
+    message.textContent = "Registering...";
+
     try {
-            const response = await fetch(`${API_BASE}/students/register`, {
+        const response = await fetch(`${API_BASE}/students/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -27,7 +30,9 @@ async function registerStudent(event) {
 
         if (response.ok) {
             document.getElementById("registerForm").reset();
-            setTimeout(() => location.href = "login.html", 900);
+            setTimeout(() => {
+                location.href = "login.html";
+            }, 900);
         }
     } catch (error) {
         console.error("Registration error:", error);
